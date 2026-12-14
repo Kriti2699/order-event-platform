@@ -78,6 +78,18 @@ public class NotificationService {
         return false;
     }
 
+    @Transactional
+    public void processPaymentCompleted(String payload) {
+        PaymentCompletedEvent e = parse(payload, PaymentCompletedEvent.class);
+        require(e.eventId(), e.orderId(), e.paymentId(), e.customerEmail());
+        if (alreadyProcessed(e.eventId())) return;
+
+        record(e.eventId(), e.orderId(), e.customerEmail(),
+                "Payment " + e.paymentId() + " successful for order " + e.orderId() + ". Amount: " + e.amount());
+        emailService.sendPaymentSuccessful(e.customerEmail(), e.orderId(), e.paymentId(), e.amount(), e.completedAt());
+        log.info("Payment-successful email sent to {} for order {}", e.customerEmail(), e.orderId());
+    }
+
     private void record(UUID eventId, UUID orderId, String recipient, String message) {
         notificationRepository.save(new Notification(orderId, recipient, message));
         processedEventRepository.save(new ProcessedEvent(eventId));

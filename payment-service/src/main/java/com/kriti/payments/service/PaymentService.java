@@ -68,7 +68,7 @@ public class PaymentService {
             UUID eventId = UUID.randomUUID();
             saveOutbox(eventId, event.orderId(), TOPIC_COMPLETED,
                     new PaymentCompletedEvent(eventId, payment.getId(), event.orderId(),
-                            event.amount(), Instant.now()));
+                            event.customerEmail(), event.amount(), Instant.now()));
             log.info("Payment SUCCESS for order {}", event.orderId());
         } else {
             Payment payment = paymentRepository.save(

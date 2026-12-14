@@ -9,6 +9,7 @@ public record PaymentCompletedEvent(
         UUID eventId,
         UUID paymentId,
         UUID orderId,
+        String customerEmail,
         BigDecimal amount,
         Instant completedAt) {
 }

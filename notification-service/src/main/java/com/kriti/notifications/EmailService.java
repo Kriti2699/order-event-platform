@@ -54,6 +54,14 @@ public class EmailService {
         send(to, "Order cancelled - " + orderId, "email/order-cancelled", ctx, text);
     }
 
+    public void sendPaymentSuccessful(String to, UUID orderId, UUID paymentId, BigDecimal amount, Instant paidAt) {
+        Context ctx = baseContext(orderId, amount, paidAt);
+        ctx.setVariable("paymentId", paymentId.toString());
+        String text = "Payment of " + money(amount) + " received for order " + orderId
+                + ". Payment ID: " + paymentId;
+        send(to, "Payment successful - " + orderId, "email/payment-successful", ctx, text);
+    }
+
     private Context baseContext(UUID orderId, BigDecimal amount, Instant when) {
         Context ctx = new Context();
         ctx.setVariable("orderId", orderId.toString());
@@ -71,6 +79,13 @@ public class EmailService {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            System.out.println("Mail From Address: [" + from + "]");
+
+            if (from == null || from.isBlank()) {
+                throw new IllegalStateException(
+                        "Mail sender address is missing. Check MAIL_USERNAME."
+                );
+            }
             helper.setFrom(from);
             helper.setTo(to);
             helper.setSubject(subject);
