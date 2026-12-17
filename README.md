@@ -72,7 +72,7 @@ curl -X POST localhost:8080/api/orders -H "Content-Type: application/json" \
 curl localhost:8080/api/orders/<orderId>              # status + cancelReason
 curl localhost:8082/api/payments/order/<orderId>      # payment SUCCESS / FAILED
 ```
-Open http://localhost:8025 (Mailpit) to preview the HTML emails.
+
 
 ## Email settings
 Defaults send to Mailpit. For Gmail, set these environment variables on `notification-service` (never commit them):
