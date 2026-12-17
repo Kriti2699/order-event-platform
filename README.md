@@ -101,7 +101,7 @@ cd payment-service && mvn test
 - Authentication, order listing, and manual cancel/refund endpoints.
 - Nobody consumes the DLT topics automatically (no alert or replay tool).
 - Single Kafka broker, no Testcontainers integration tests, and the outbox poller is not safe for multiple instances yet (needs `SKIP LOCKED`).
-
+-......
 ## Resume bullets
 **Order Events Platform** | Java, Spring Boot, Kafka, PostgreSQL, Docker
 - Built an event-driven order system with three Spring Boot microservices (order, payment, notification) communicating over Apache Kafka
